@@ -39,6 +39,7 @@ class Game {
 
         this.hitSound = new Audio("./sound/hit-splat.wav");
         this.gameOverSound = new Audio("./sound/santa-ho-ho-ho.wav");
+        this.heartSound = new Audio("./sound/hit-bells.wav");
     }
 
     start() {
@@ -113,6 +114,10 @@ class Game {
 
                 // Update lives display
                 this.livesDisplay.textContent = this.lives;
+                 
+               // Play heart collection sound
+                
+                this.heartSound.play();
 
                 // Remove collected heart
                 heart.element.remove();
@@ -145,7 +150,7 @@ class Game {
                 this.livesDisplay.textContent = this.lives;
 
                 // Play hit sound
-                this.hitSound.currentTime = 0;
+               
                 this.hitSound.play();
 
                 // Check game over
